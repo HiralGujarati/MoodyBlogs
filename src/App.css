@@ -1,0 +1,14 @@
+.app{
+  display: grid;
+  grid-template-columns: 1fr ,1fr;
+  margin: 5em;
+}
+
+
+.editor{
+  margin-right: 10em;
+}
+
+.ck_editor_editable_inline{
+  min-height: 500px;
+}
