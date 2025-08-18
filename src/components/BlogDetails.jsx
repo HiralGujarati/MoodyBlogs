@@ -13,6 +13,7 @@ function BlogDetails() {
   const { id } = useParams();
   const [blog, setBlog] = useState(null);
   const navigate = useNavigate();
+
   useEffect(() => {
     const fetchBlog = async () => {
       const docRef = doc(db, "blogs", id);
@@ -35,12 +36,12 @@ function BlogDetails() {
     return (
       <Box
         sx={{
-          padding: 8,
+          p: { xs: 2, sm: 4, md: 8 },
         }}
       >
-        <Skeleton variant="text" height={60} width="60%" />
-        <Skeleton variant="rectangular" height={300} />
-        <Skeleton variant="text" height={20} width="30%" />
+        <Skeleton variant="text" height={40} width="70%" />
+        <Skeleton variant="rectangular" height={200} sx={{ my: 2 }} />
+        <Skeleton variant="text" height={20} width="40%" />
       </Box>
     );
 
@@ -48,7 +49,7 @@ function BlogDetails() {
     <Box
       sx={{
         minHeight: "100vh",
-        padding: 8,
+        p: { xs: 2, sm: 4, md: 8 },
         backgroundImage:
           "url(https://st2.depositphotos.com/1008971/6542/v/450/depositphotos_65429401-stock-illustration-abstract-blue-background-with-transparent.jpg)",
         backgroundSize: "cover",
@@ -60,25 +61,64 @@ function BlogDetails() {
       <Box
         sx={{
           backgroundColor: "rgba(93, 90, 90, 0.6)",
-          padding: 8,
+          p: { xs: 2, sm: 4, md: 6 },
           borderRadius: 2,
-          marginTop: "3px",
+          mt: 2,
         }}
       >
-        <Typography variant="h4" gutterBottom color="secondary">
+        <Typography
+          variant="h5"
+          gutterBottom
+          color="secondary"
+          sx={{ fontSize: { xs: "1.5rem", md: "2rem" } }} // responsive font size
+        >
           {blog.title}
         </Typography>
-        <Typography variant="body1" gutterBottom>
+
+        <Typography
+          variant="body1"
+          gutterBottom
+          sx={{
+            fontSize: { xs: "0.9rem", sm: "1rem" },
+            lineHeight: 1.6,
+          }}
+        >
           {parse(blog.description)}
         </Typography>
-        <Typography variant="h6" display="block" sx={{ color: "black" }}>
-          Tags: {blog.tags}
+
+        <Typography
+          variant="body2"
+          display="block"
+          sx={{
+            mt: 2,
+            fontSize: { xs: "0.85rem", sm: "1rem" },
+            color: "black",
+          }}
+        >
+          <b>Tags:</b> {blog.tags}
         </Typography>
-        <Typography variant="h6" display="block" sx={{ color: "black" }}>
-          Date: {blog.date}
+
+        <Typography
+          variant="body2"
+          display="block"
+          sx={{
+            fontSize: { xs: "0.85rem", sm: "1rem" },
+            color: "black",
+          }}
+        >
+          <b>Date:</b> {blog.date}
         </Typography>
-        <Button onClick={handleNavigate} color="secondary" size="large">
-          <ArrowBackIcon />
+
+        <Button
+          onClick={handleNavigate}
+          color="secondary"
+          size="medium"
+          sx={{
+            mt: 3,
+            fontSize: { xs: "0.8rem", sm: "1rem" },
+          }}
+        >
+          <ArrowBackIcon sx={{ fontSize: { xs: 20, sm: 24 } }} />
         </Button>
       </Box>
     </Box>
